@@ -2443,9 +2443,18 @@ namespace MikuMikuWorld
 				if (se.empty())
 					return;
 
-				// Group by note kind rather than by sound: a slide end and a tap share a sound but are different kinds
-				std::string key = IO::formatString("%d-%d-%d-%d-%d", note.tick, static_cast<int>(note.getType()),
-					note.critical, note.isFlick(), note.friction);
+				// Group by note kind rather than by sound: a slide end and a tap share a sound but are different kinds.
+				// In game, every flick (trace or not, tap or slide end, any direction) counts as one kind,
+				// and so does every non-flick trace (tap, slide start or slide end)
+				std::string kind;
+				if (note.isFlick())
+					kind = "flick";
+				else if (note.friction && note.getType() != NoteType::HoldMid)
+					kind = "trace";
+				else
+					kind = std::to_string(static_cast<int>(note.getType()));
+
+				std::string key = IO::formatString("%d-%s-%d", note.tick, kind.c_str(), note.critical);
 
 				auto group = playingNoteSounds.find(key);
 				if (group == playingNoteSounds.end())
