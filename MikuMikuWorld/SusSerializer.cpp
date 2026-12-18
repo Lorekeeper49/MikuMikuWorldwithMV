@@ -47,6 +47,7 @@ namespace MikuMikuWorld
 		metadata.title = sus.metadata.data.at("title");
 		metadata.author = sus.metadata.data.at("designer");
 		metadata.musicOffset = sus.metadata.waveOffset * 1000; // seconds -> milliseconds
+		metadata.musicVideoOffset = sus.metadata.movieOffset * 1000;
 
 		parseArtistCredits(sus.metadata.data.at("artist"), metadata.lyricist, metadata.composer,
 			metadata.arranger, metadata.vocalist);
@@ -481,6 +482,7 @@ namespace MikuMikuWorld
 
 		// milliseconds -> seconds
 		metadata.waveOffset = score.metadata.musicOffset / 1000.0f;
+		metadata.movieOffset = score.metadata.musicVideoOffset / 1000.0f;
 
 		return SUS{ metadata, taps, directionals, slides, guides, bpms, barlengths, hiSpeeds };
 	}

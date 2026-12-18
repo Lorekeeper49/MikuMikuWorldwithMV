@@ -2440,12 +2440,18 @@ namespace MikuMikuWorld
 			if (playSE)
 			{
 				std::string_view se = getNoteSE(note, context.score);
-				std::string key = std::to_string(note.tick) + "-" + se.data();
-				if (!se.empty() && (playingNoteSounds.find(key) == playingNoteSounds.end()))
-				{
-					context.audio.playSoundEffect(se.data(), notePlayTime, -1, time);
-					playingNoteSounds.insert(key);
-				}
+				if (se.empty())
+					return;
+
+				// Group by note kind rather than by sound: a slide end and a tap share a sound but are different kinds
+				std::string key = IO::formatString("%d-%d-%d-%d-%d", note.tick, static_cast<int>(note.getType()),
+					note.critical, note.isFlick(), note.friction);
+
+				auto group = playingNoteSounds.find(key);
+				if (group == playingNoteSounds.end())
+					playingNoteSounds[key] = NoteSoundGroup{ se, notePlayTime, 1 };
+				else
+					group->second.count++;
 			}
 		};
 
@@ -2502,6 +2508,14 @@ namespace MikuMikuWorld
 						holdNoteSEFunc(note, std::max(0.0f, notePlayTime));
 				}
 			}
+		}
+
+		// In game, exactly two simultaneous notes of the same kind play one sound; any other count plays one sound per note
+		for (const auto& [key, group] : playingNoteSounds)
+		{
+			const int playCount = group.count == 2 ? 1 : group.count;
+			for (int i = 0; i < playCount; i++)
+				context.audio.playSoundEffect(group.se.data(), group.playTime, -1, time);
 		}
 	}
 

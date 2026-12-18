@@ -22,7 +22,7 @@ namespace MikuMikuWorld
 	}
 
 	SusParser::SusParser()
-		: ticksPerBeat{ 480 }, measureOffset{ 0 }, waveOffset{ 0 }
+		: ticksPerBeat{ 480 }, measureOffset{ 0 }, waveOffset{ 0 }, movieOffset{ 0 }
 	{
 	}
 
@@ -223,6 +223,8 @@ namespace MikuMikuWorld
 			designer = value;
 		else if (key == "WAVEOFFSET")
 			waveOffset = atof(value.c_str());
+		else if (key == "MVOFFSET")
+			movieOffset = atof(value.c_str());
 		else if (key == "MEASUREBS")
 			measureOffset = atoi(value.c_str());
 		else if (key == "REQUEST")
@@ -345,6 +347,7 @@ namespace MikuMikuWorld
 		sus.metadata.data["artist"] = artist;
 		sus.metadata.data["designer"] = designer;
 		sus.metadata.waveOffset = waveOffset;
+		sus.metadata.movieOffset = movieOffset;
 
 		return sus;
 	}

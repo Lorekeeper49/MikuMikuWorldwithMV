@@ -25,6 +25,7 @@ namespace MikuMikuWorld
 		int ticksPerBeat;
 		int measureOffset;
 		float waveOffset;
+		float movieOffset;
 		std::string title;
 		std::string artist;
 		std::string designer;

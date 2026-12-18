@@ -203,6 +203,7 @@ namespace MikuMikuWorld
 		}
 
 		lines.push_back(IO::formatString("#WAVEOFFSET %s", formatFixedFloatTrimmed(sus.metadata.waveOffset).c_str()));
+		lines.push_back(IO::formatString("#MVOFFSET %s", formatFixedFloatTrimmed(sus.metadata.movieOffset).c_str()));
 		lines.push_back("");
 		lines.push_back(IO::formatString("#REQUEST \"ticks_per_beat %d\"", ticksPerBeat));
 		lines.push_back("");

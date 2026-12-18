@@ -164,7 +164,14 @@ namespace MikuMikuWorld
 		std::map<int, std::pair<float, float>> eventControlCursor;
 		std::stack<EventControlDrawData> drawEvents;
 		std::vector<StepDrawData> drawSteps;
-		std::unordered_set<std::string> playingNoteSounds;
+		// Simultaneous notes of the same kind, grouped so their sounds can be merged like in game
+		struct NoteSoundGroup
+		{
+			std::string_view se;
+			float playTime;
+			int count;
+		};
+		std::map<std::string, NoteSoundGroup> playingNoteSounds;
 		static constexpr float audioLookAhead = 0.05f;
 
 		Debug::DebugRenderStats renderStats;
